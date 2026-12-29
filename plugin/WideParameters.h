@@ -100,9 +100,20 @@ static WideProcessor::Param voiceParameter (int target, const String &key)
             const bool log = d.step == 0;
             const auto range = c && log ? parameterTable::logarithmic (d.lo, d.hi)
                                         : NormalisableRange<float> (c ? d.lo : -d.span, c ? d.hi : d.span, d.step);
+            const String unit = !c && log ? "oct" : d.unit;
+            auto attrs = AudioParameterFloatAttributes ().withLabel (unit);
+            if (log)
+            {
+                // Host text must survive normalization. Keep the underlying automation continuous.
+                attrs = attrs.withValueFromStringFunction (parseUnit (unit))
+                            .withStringFromValueFunction ([c, rate = key == "rate"] (float value, int) {
+                                if (c)
+                                    return rate ? rateText (value) : valueText::frequency (value);
+                                return valueText::q (std::abs (value) < .00005f ? 0.f : value, 4);
+                            });
+            }
             return std::make_unique<AudioParameterFloat> (
-                id, prefix + d.label + (c ? "" : " Offset"), range, c ? d.initial : 0.f,
-                AudioParameterFloatAttributes ().withLabel (!c && log ? "oct" : d.unit));
+                id, prefix + d.label + (c ? "" : " Offset"), range, c ? d.initial : 0.f, attrs);
         }
     jassertfalse;
     return {};

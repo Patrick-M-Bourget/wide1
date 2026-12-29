@@ -55,3 +55,21 @@ TEST_CASE ("Rack Double keeps sustained chords stable in stereo and mono")
     REQUIRE (processor.setBusesLayout (layout));
     REQUIRE (wide::checkChords (processor));
 }
+
+TEST_CASE ("Voice automation text round-trips at fractional host values")
+{
+    ScopedJuceInitialiser_GUI gui;
+    host::TemporaryProcessor processor;
+    // Include 39/83, where converting through normalized floats changed the last digit.
+    for (int target : {Left, Center, Right})
+        for (const auto* key : {"low", "high", "rate"})
+        {
+            auto& param = processor.parameter (vid (target, key));
+            for (int i = 0; i <= 83; ++i)
+            {
+                const auto text = param.getText (float (i) / 83, 128);
+                INFO (param.getName (100).toStdString() << " at " << i << "/83");
+                REQUIRE (param.getText (param.getValueForText (text), 128) == text);
+            }
+        }
+}
