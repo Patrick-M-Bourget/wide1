@@ -1,0 +1,5 @@
+add_library(wide1_engine INTERFACE)
+add_library(wide1::engine ALIAS wide1_engine)
+target_include_directories(wide1_engine INTERFACE include)
+target_compile_features(wide1_engine INTERFACE cxx_std_20)
+target_link_libraries(wide1_engine INTERFACE plugkit::dsp)

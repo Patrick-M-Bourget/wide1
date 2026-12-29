@@ -1,0 +1,16 @@
+<wide1 version="1" partial="1" editTarget="2">
+  <PARAM id="pair_style" value="0" />
+  <PARAM id="detune" value="4" />
+  <PARAM id="delay_ms" value="11" />
+  <PARAM id="timing_spread" value="1.5" />
+  <PARAM id="motion" value="8" />
+  <PARAM id="motion_rate" value="0.13" />
+  <PARAM id="width" value="83" />
+  <PARAM id="mix" value="36" />
+  <PARAM id="center_power" value="1" />
+  <PARAM id="center_st" value="-12" />
+  <PARAM id="center_level" value="-16" />
+  <PARAM id="center_motion" value="10" />
+  <PARAM id="center_rate" value="0.08" />
+  <PARAM id="center_high" value="3800" />
+</wide1>
